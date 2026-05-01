@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LivingEdge — AI Life Coach</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ── Ambient background ── -->
+<div class="bg-layer">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<div class="shell">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">
+        <div class="logo-icon">✦</div>
+        <div class="logo-text">LivingEdge</div>
+      </div>
+      <div class="logo-sub">AI Life Coach</div>
+      <div class="status-pill">
+        <div class="status-dot"></div>
+        <div class="status-text">Active</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-label">Topics</div>
+      <div class="nav-item active" onclick="setTopic(this,'all')">
+        <span class="nav-emoji">✨</span>
+        <span class="nav-name">All Topics</span>
+      </div>
+      <div class="nav-item" onclick="setTopic(this,'motivation')">
+        <span class="nav-emoji">🔥</span>
+        <span class="nav-name">Motivation</span>
+      </div>
+      <div class="nav-item" onclick="setTopic(this,'habits')">
+        <span class="nav-emoji">🌱</span>
+        <span class="nav-name">Habits</span>
+      </div>
+      <div class="nav-item" onclick="setTopic(this,'goals')">
+        <span class="nav-emoji">🎯</span>
+        <span class="nav-name">Goals</span>
+      </div>
+      <div class="nav-item" onclick="setTopic(this,'mindset')">
+        <span class="nav-emoji">🧠</span>
+        <span class="nav-name">Mindset</span>
+      </div>
+      <div class="nav-item" onclick="setTopic(this,'productivity')">
+        <span class="nav-emoji">⚡</span>
+        <span class="nav-name">Productivity</span>
+      </div>
+      <div class="nav-item" onclick="setTopic(this,'wellness')">
+        <span class="nav-emoji">💚</span>
+        <span class="nav-name">Wellness</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <!-- <div class="powered-by">Powered by <span>Claude AI</span></div> -->
+    </div>
+  </aside>
+
+  <!-- ═══ MAIN CHAT ═══ -->
+  <main class="main">
+
+    <div class="topbar">
+      <div class="topbar-title">
+        LivingEdge Coach
+        <span>Life Coaching Only</span>
+      </div>
+      <button class="clear-btn" onclick="clearChat()">Clear Chat</button>
+    </div>
+
+    <div class="chat-area" id="chatArea">
+      <!-- Welcome -->
+      <div class="welcome-block" id="welcomeBlock">
+        <div class="welcome-glyph">🌿</div>
+        <h1>Namaste! Main hoon<br>aapka LivingEdge Coach</h1>
+        <p>Motivation, habits, goals, mindset, productivity aur wellness — main sirf in topics par guide karta hoon. Aaj kya explore karna chahte ho?</p>
+        <div class="prompt-grid">
+          <div class="prompt-card" onclick="quickSend('Mujhe daily routine banana hai — kahan se shuru karoon?')">
+            <div class="pc-icon">💪</div>
+            <div class="pc-text">Daily routine banana hai — kahan se shuru karoon?</div>
+          </div>
+          <div class="prompt-card" onclick="quickSend('Bade goals achieve karne ka sahi tarika kya hai?')">
+            <div class="pc-icon">🎯</div>
+            <div class="pc-text">Bade goals achieve karne ka sahi tarika kya hai?</div>
+          </div>
+          <div class="prompt-card" onclick="quickSend('Negative thoughts ko kaise control karoon?')">
+            <div class="pc-icon">🧠</div>
+            <div class="pc-text">Negative thoughts ko kaise control karoon?</div>
+          </div>
+          <div class="prompt-card" onclick="quickSend('Productivity badhane ke best tips kya hain?')">
+            <div class="pc-icon">⚡</div>
+            <div class="pc-text">Productivity badhane ke best tips kya hain?</div>
+          </div>
+        </div>
+      </div>
+      <div class="date-divider" id="dateDivider" style="display:none">Today</div>
+    </div>
+
+    <div class="input-zone">
+      <div class="input-shell">
+        <textarea
+          id="userInput"
+          placeholder="Apna sawaal ya goal share karo..."
+          rows="1"
+          onkeydown="handleKey(event)"
+          oninput="autoResize(this)">
+        </textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+          <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+        </button>
+      </div>
+      <div class="input-hint">LivingEdge · Life coaching topics only ·</div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ── JavaScript ── -->
+<script src="script.js"></script>
+
+</body>
+</html>
